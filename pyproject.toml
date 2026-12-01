@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-hitl-gateway"
+version = "1.0.0"
+description = "Human-in-the-loop MCP confirmation gateway: a local MCP proxy that asks the user (MCP Elicitation) before delete/send/spend tool calls, with policy-based authorization and a hash-chained audit log."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Pardeep Patel" }]
+requires-python = ">=3.11"
+dependencies = ["mcp>=2.3,<3"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.24"]
+
+[project.scripts]
+mcp-hitl-gateway = "hitl_gateway.cli:main"
+
+[project.urls]
+Homepage = "https://getprojects.org/mcp-server-authorization-python/"
+Source = "https://github.com/GetProjectsIdea/MCP-Confirmation-Gateway-Human-in-the-Loop-Python"
+
+[tool.setuptools]
+packages = ["hitl_gateway"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

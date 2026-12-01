@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "campus-desk-guarded": {
+      "command": "python",
+      "args": [
+        "-m", "hitl_gateway", "serve",
+        "--policy", "examples/policy.toml",
+        "--audit", "hitl-audit.jsonl",
+        "--name", "campus-desk",
+        "--", "python", "-m", "hitl_gateway", "campus-desk"
+      ]
+    }
+  }
+}

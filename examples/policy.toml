@@ -1,0 +1,25 @@
+# Human-in-the-loop MCP gateway policy (same as the built-in default).
+# Actions: "allow" (run at once), "confirm" (ask the user with a form), "deny" (refuse).
+[defaults]
+read = "allow"
+write = "confirm"
+delete = "confirm"
+send = "confirm"
+spend = "confirm"
+unknown = "confirm"     # fail safe: unclassified tools always need a human
+
+[limits]
+max_spend_per_call = 2000          # above this: deny, even if the user would click yes
+session_spend_budget = 5000        # total approved spend per gateway session
+allowed_email_domains = ["college.edu.in"]
+protected_paths = ["records/*", "*.db", ".env"]
+
+# Explicit rules are checked first. Patterns use shell-style wildcards.
+[[rules]]
+tool = "wipe_*"
+action = "deny"
+reason = "bulk wipes are never allowed through an agent"
+
+[[rules]]
+tool = "sync_*"
+category = "send"

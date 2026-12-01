@@ -1,0 +1,14 @@
+# Strict policy for exam week: no money, no outside email, every change confirmed.
+trust_annotations = false   # do not trust readOnlyHint from the server; use names only
+
+[defaults]
+read = "allow"
+write = "confirm"
+delete = "confirm"
+send = "confirm"
+spend = "deny"
+unknown = "confirm"
+
+[limits]
+allowed_email_domains = ["college.edu.in"]
+protected_paths = ["records/*", "*.db", ".env", "*.pem"]
